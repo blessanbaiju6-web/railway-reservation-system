@@ -1,52 +1,79 @@
+import os
+
+# Total seats
 seats = 10
-bookings = {}
 
+# Predefined bookings (since booking feature is removed)
+bookings = {
+    1: {"name": "Akhil", "age": 18},
+    2: {"name": "Rahul", "age": 20}
+}
+
+# Clear screen function
+def clear():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+# Header UI
+def header():
+    print("=" * 40)
+    print("     RAILWAY RESERVATION SYSTEM")
+    print("=" * 40)
+
+# Check seat availability
 def check_availability():
-    print("Available seats:", seats)
+    print("\nAvailable Seats:", seats)
 
-def book_ticket():
-    global seats
-    if seats <= 0:
-        print("No seats available")
-        return
-    
-    name = input("Enter name: ")
-    age = input("Enter age: ")
-    booking_id = len(bookings) + 1
-    
-    bookings[booking_id] = {"name": name, "age": age}
-    seats -= 1
-    
-    print("Ticket booked. ID:", booking_id)
-
+# View ticket details
 def view_ticket():
-    bid = int(input("Enter booking ID: "))
-    if bid in bookings:
-        print(bookings[bid])
-    else:
-        print("Not found")
+    try:
+        bid = int(input("\nEnter Booking ID: "))
+        if bid in bookings:
+            print("\nTicket Details")
+            print("-" * 20)
+            print("Booking ID:", bid)
+            print("Name      :", bookings[bid]["name"])
+            print("Age       :", bookings[bid]["age"])
+        else:
+            print("Booking not found")
+    except:
+        print("Invalid input")
 
+# Cancel ticket
 def cancel_ticket():
     global seats
-    bid = int(input("Enter booking ID: "))
-    if bid in bookings:
-        del bookings[bid]
-        seats += 1
-        print("Cancelled")
-    else:
-        print("Not found")
+    try:
+        bid = int(input("\nEnter Booking ID to cancel: "))
+        if bid in bookings:
+            del bookings[bid]
+            seats += 1
+            print("Ticket cancelled successfully")
+        else:
+            print("Booking not found")
+    except:
+        print("Invalid input")
 
+# Main program loop
 while True:
-    print("\n1.Check 2.Book 3.View 4.Cancel 5.Exit")
-    ch = input("Enter choice: ")
-    
-    if ch == "1":
+    clear()
+    header()
+
+    print("\n1. Check Availability")
+    print("2. View Ticket")
+    print("3. Cancel Ticket")
+    print("4. Exit")
+
+    choice = input("\nEnter your choice: ")
+
+    if choice == "1":
         check_availability()
-    elif ch == "2":
-        book_ticket()
-    elif ch == "3":
+    elif choice == "2":
         view_ticket()
-    elif ch == "4":
+    elif choice == "3":
         cancel_ticket()
-    elif ch == "5":
+    elif choice == "4":
+        print("\nExiting program...")
         break
+    else:
+        print("Invalid choice")
+
+    input("\nPress Enter to continue...")
